@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="description" content="EL FUEGO — Luxury Streetwear. Est. 2026." />
+  <title>EL FUEGO — Luxury Streetwear</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink:      '#0A0A0A',
+            chalk:    '#FAFAFA',
+            gold:     '#C9A96E',
+            'gold-d': '#8B6914',
+            muted:    '#888888',
+            surface:  '#F4F4F2',
+            red:      '#E63030',
+          },
+          fontFamily: {
+            bebas:     ['Bebas Neue', 'sans-serif'],
+            cormorant: ['Cormorant Garamond', 'serif'],
+            grotesk:   ['Space Grotesk', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="font-grotesk bg-chalk text-ink overflow-x-hidden">
+
+<!-- ══════════════════════════════════════
+     INTRO MODAL
+══════════════════════════════════════ -->
+<div id="introModal" class="modal-overlay fixed inset-0 z-[9999] flex items-center justify-center p-4">
+  <div class="modal-backdrop absolute inset-0" onclick="closeModal()"></div>
+  <div class="modal-card relative bg-chalk max-w-md w-full overflow-hidden shadow-2xl">
+    <div class="modal-hero relative h-60 bg-ink flex items-center justify-center overflow-hidden">
+      <div class="modal-texture absolute inset-0"></div>
+      <div class="relative z-10 text-center text-chalk px-6">
+        <div class="flex items-center justify-center gap-3 mb-3">
+          <div class="w-8 h-px bg-red-500"></div>
+          <span class="text-red-400 text-[10px] tracking-[0.5em] uppercase font-medium">Welcome</span>
+          <div class="w-8 h-px bg-red-500"></div>
+        </div>
+        <p class="font-bebas text-6xl tracking-[0.15em] leading-none">EL FUEGO</p>
+        <p class="font-cormorant italic text-sm text-chalk/50 mt-2">Clothing · Est. 2026</p>
+      </div>
+    </div>
+    <div class="p-8">
+      <h2 class="font-cormorant text-2xl font-light leading-snug mb-3">Welcome to El Fuego</h2>
+      <p class="text-sm text-muted leading-relaxed mb-7">
+        Follow us on
+        <a href="https://www.instagram.com/elfuegobd/" target="_blank" rel="noopener noreferrer" class="text-ink font-semibold underline underline-offset-2">Instagram</a> &amp;
+        <a href="#" class="text-ink font-semibold underline underline-offset-2">Messenger</a>
+        for promo codes and new drops.
+      </p>
+      <div class="flex gap-3">
+        <button onclick="closeModal()" class="btn-primary flex-1 py-3.5 text-xs tracking-[0.25em] uppercase">
+          Shop the Collection
+        </button>
+        <button onclick="closeModal()" class="w-12 h-12 flex-shrink-0 flex items-center justify-center border border-gray-200 text-muted hover:border-ink hover:text-ink transition-colors duration-200 text-sm">
+          ✕
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MARQUEE TICKER
+     · Only 3 messages
+     · Two identical spans for seamless left-to-right loop
+     · No marquee-inner wrapper — just marquee-bar > marquee-track
+══════════════════════════════════════ -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <!-- Span 1 — 3 repetitions of the 3 messages to keep bar full at any viewport width -->
+    <span class="marquee-content">
+      DELIVERING ALL OVER BANGLADESH
+      <span class="marquee-dot">✦</span>
+      5% MONTHLY SALES DONATED TO CHARITY
+      <span class="marquee-dot">✦</span>
+      FREE SHIPPING ON ORDERS ABOVE ৳3,000
+      <span class="marquee-dot">✦</span>
+      DELIVERING ALL OVER BANGLADESH
+      <span class="marquee-dot">✦</span>
+      5% MONTHLY SALES DONATED TO CHARITY
+      <span class="marquee-dot">✦</span>
+      FREE SHIPPING ON ORDERS ABOVE ৳3,000
+      <span class="marquee-dot">✦</span>
+      DELIVERING ALL OVER BANGLADESH
+      <span class="marquee-dot">✦</span>
+      5% MONTHLY SALES DONATED TO CHARITY
+      <span class="marquee-dot">✦</span>
+      FREE SHIPPING ON ORDERS ABOVE ৳3,000
+      <span class="marquee-dot">✦</span>
+    </span>
+    <!-- Span 2 — identical duplicate for seamless left-to-right loop -->
+    <span class="marquee-content" aria-hidden="true">
+      DELIVERING ALL OVER BANGLADESH
+      <span class="marquee-dot">✦</span>
+      5% MONTHLY SALES DONATED TO CHARITY
+      <span class="marquee-dot">✦</span>
+      FREE SHIPPING ON ORDERS ABOVE ৳3,000
+      <span class="marquee-dot">✦</span>
+      DELIVERING ALL OVER BANGLADESH
+      <span class="marquee-dot">✦</span>
+      5% MONTHLY SALES DONATED TO CHARITY
+      <span class="marquee-dot">✦</span>
+      FREE SHIPPING ON ORDERS ABOVE ৳3,000
+      <span class="marquee-dot">✦</span>
+      DELIVERING ALL OVER BANGLADESH
+      <span class="marquee-dot">✦</span>
+      5% MONTHLY SALES DONATED TO CHARITY
+      <span class="marquee-dot">✦</span>
+      FREE SHIPPING ON ORDERS ABOVE ৳3,000
+      <span class="marquee-dot">✦</span>
+    </span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     NAVIGATION
+     · Transparent by default over hero video
+     · White frosted glass appears on hover or scroll
+══════════════════════════════════════ -->
+<nav id="mainNav" class="nav-bar fixed left-0 right-0 z-[90]">
+  <div class="nav-inner max-w-[1600px] mx-auto px-4 xl:px-8 flex items-center justify-between h-14 lg:h-16 relative">
+
+    <!-- HAMBURGER — mobile only, hidden on md+ -->
+    <button class="mob-hamburger md:hidden nav-icon" onclick="toggleMobileMenu()" aria-label="Open menu" id="hamburgerBtn">
+      <svg id="hamburgerIcon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5"/>
+      </svg>
+    </button>
+
+    <!-- LEFT LINKS — hidden on mobile, flex on md+ (desktop unchanged) -->
+    <div class="nav-left hidden md:flex items-center">
+
+      <!-- Streetwear & Denim (merged) -->
+      <button class="nav-link" data-cat="streetwear-denim" onclick="filterCategory('streetwear-denim')">
+        Streetwear Denim
+      </button>
+
+      <!-- Oversize & Drop Shoulders -->
+      <button class="nav-link hidden md:block" data-cat="oversize-shoulders" onclick="filterCategory('oversize-shoulders')">
+        Oversize
+      </button>
+
+      <!-- Glasses -->
+      <button class="nav-link hidden md:block" data-cat="glasses" onclick="filterCategory('glasses')">
+        Glasses
+      </button>
+
+      <!-- Jersey Dropdown -->
+      <div class="nav-dd-wrap relative group">
+        <button class="nav-link flex items-center gap-1" data-cat="jersey" onclick="filterCategory('jersey')">
+          Jersey
+          <svg class="nav-dd-arrow w-2.5 h-2.5 mt-0.5" fill="none" viewBox="0 0 10 6" stroke="currentColor" stroke-width="1.8"><path d="M1 1l4 4 4-4"/></svg>
+        </button>
+        <div class="nav-dropdown jersey-dd hidden group-hover:block absolute top-full left-0 mt-0.5 min-w-[220px] z-50">
+          <div class="dd-header px-4 py-2.5 border-b border-gray-100">
+            <p class="text-[9px] tracking-[0.4em] uppercase text-muted">Football Jerseys</p>
+          </div>
+          <div id="jerseyList" class="max-h-72 overflow-y-auto py-1"></div>
+        </div>
+      </div>
+
+      <!-- Jackets — Coming Soon -->
+      <div class="nav-dd-wrap relative group hidden lg:block">
+        <button class="nav-link">Jackets</button>
+        <div class="coming-panel hidden group-hover:block absolute top-full left-0 mt-0.5 z-50">
+          <div class="coming-card w-44 h-52 bg-ink relative overflow-hidden flex items-center justify-center">
+            <div class="coming-bg absolute inset-0"></div>
+            <div class="relative z-10 text-center select-none">
+              <div class="w-8 h-px bg-red-500 mx-auto mb-3"></div>
+              <p class="font-bebas text-3xl tracking-[0.2em] text-chalk leading-none">COMING</p>
+              <p class="font-bebas text-3xl tracking-[0.2em] text-red-400 leading-none">SOON</p>
+              <div class="w-8 h-px bg-red-500 mx-auto mt-3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hoodies — Coming Soon -->
+      <div class="nav-dd-wrap relative group hidden lg:block">
+        <button class="nav-link">Hoodies</button>
+        <div class="coming-panel hidden group-hover:block absolute top-full left-0 mt-0.5 z-50">
+          <div class="coming-card w-44 h-52 bg-ink relative overflow-hidden flex items-center justify-center">
+            <div class="coming-bg absolute inset-0"></div>
+            <div class="relative z-10 text-center select-none">
+              <div class="w-8 h-px bg-red-500 mx-auto mb-3"></div>
+              <p class="font-bebas text-3xl tracking-[0.2em] text-chalk leading-none">COMING</p>
+              <p class="font-bebas text-3xl tracking-[0.2em] text-red-400 leading-none">SOON</p>
+              <div class="w-8 h-px bg-red-500 mx-auto mt-3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTRE LOGO -->
+    <div class="nav-logo absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+      <button onclick="filterCategory('all')" class="nav-logo-btn font-bebas text-xl lg:text-2xl tracking-[0.2em] hover:text-red transition-colors duration-300">
+        EL FUEGO
+      </button>
+    </div>
+
+    <!-- RIGHT CONTROLS -->
+    <div class="nav-right flex items-center gap-1 lg:gap-2">
+
+      <!-- Search -->
+      <div class="search-wrap relative flex items-center" id="searchWrap">
+        <button id="searchToggle" class="nav-icon" onclick="toggleSearch(event)" aria-label="Search">
+          <svg class="w-[17px] h-[17px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.2-5.2m0 0A7.5 7.5 0 105.2 5.2a7.5 7.5 0 0010.6 10.6z"/>
+          </svg>
+        </button>
+        <div id="searchPanel" class="search-panel absolute right-8 top-1/2 -translate-y-1/2">
+          <input id="searchInput" type="text" placeholder="Search products…"
+            class="search-input"
+            oninput="handleSearch(this.value)"
+            autocomplete="off" />
+        </div>
+        <div id="searchDropdown" class="search-dropdown"></div>
+      </div>
+
+      <!-- Cart -->
+      <button class="nav-icon relative" onclick="toggleCart()" aria-label="Cart">
+        <svg class="w-[17px] h-[17px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/>
+        </svg>
+        <span id="cartBadge" class="cart-badge">0</span>
+      </button>
+
+      <button class="nav-link hidden lg:block" onclick="scrollToSection('aboutSection')">About</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     MOBILE MENU — slide-in from left
+     Visible on mobile only. Desktop nav unchanged.
+══════════════════════════════════════ -->
+<div id="mobileMenuBackdrop" class="mob-backdrop" onclick="closeMobileMenu()"></div>
+
+<div id="mobileMenu" class="mob-menu">
+
+  <!-- Header -->
+  <div class="mob-menu-head">
+    <span class="mob-menu-brand font-bebas tracking-[0.18em]">EL FUEGO</span>
+    <button class="mob-menu-close" onclick="closeMobileMenu()" aria-label="Close menu">
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Category list -->
+  <nav class="mob-menu-nav">
+
+    <button class="mob-cat-btn" onclick="filterCategory('all'); closeMobileMenu()">
+      <span>All Products</span>
+      <svg class="mob-arrow" fill="none" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </button>
+
+    <button class="mob-cat-btn" onclick="filterCategory('streetwear-denim'); closeMobileMenu()">
+      <span>Streetwear &amp; Denim</span>
+      <svg class="mob-arrow" fill="none" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </button>
+
+    <button class="mob-cat-btn" onclick="filterCategory('oversize-shoulders'); closeMobileMenu()">
+      <span>Oversize &amp; Drop Shoulders</span>
+      <svg class="mob-arrow" fill="none" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </button>
+
+    <button class="mob-cat-btn" onclick="filterCategory('glasses'); closeMobileMenu()">
+      <span>Glasses</span>
+      <svg class="mob-arrow" fill="none" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </button>
+
+    <!-- Jersey — expandable inline -->
+    <button class="mob-cat-btn mob-jersey-toggle" onclick="toggleMobileJersey()" id="mobileJerseyToggleBtn">
+      <span>Jerseys</span>
+      <svg class="mob-jersey-chevron" fill="none" viewBox="0 0 10 6" stroke="currentColor" stroke-width="1.8"><path d="M1 1l4 4 4-4"/></svg>
+    </button>
+    <div id="mobileJerseyList" class="mob-jersey-list"></div>
+
+    <!-- Coming Soon items -->
+    <div class="mob-cat-btn mob-cat-soon">
+      <span>Jackets</span>
+      <span class="mob-soon-tag">Soon</span>
+    </div>
+
+    <div class="mob-cat-btn mob-cat-soon">
+      <span>Hoodies</span>
+      <span class="mob-soon-tag">Soon</span>
+    </div>
+
+  </nav>
+
+  <!-- Footer -->
+  <div class="mob-menu-foot">
+    <a href="https://www.instagram.com/elfuegobd/" target="_blank" rel="noopener noreferrer" class="mob-insta">
+      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      @elfuegobd
+    </a>
+    <p class="mob-foot-note">Delivering all over Bangladesh</p>
+    <p class="mob-foot-note">5% monthly sales donated to charity</p>
+  </div>
+
+</div>
+<main>
+
+  <!-- ── HERO ──────────────────────────── -->
+  <!-- Image set as background on hero-bg: shows if no video loads.
+       Video sources: webm → mov → mp4 (browser picks first it supports) -->
+  <section id="heroSection" class="hero-section relative overflow-hidden">
+    <div class="hero-bg absolute inset-0"
+         style="background: url('./assets/hero-image.jpg') center / cover no-repeat;">
+      <video id="heroVideo"
+             class="w-full h-full object-cover"
+             autoplay muted loop playsinline
+             style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+        <source src="./assets/hero-video.webm" type="video/webm" />
+        <source src="./assets/hero-video.mov"  type="video/mp4"  />
+        <source src="./assets/hero-video.mp4"  type="video/mp4"  />
+      </video>
+      <div class="hero-grad absolute inset-0"></div>
+      <div class="hero-overlay absolute inset-0"></div>
+    </div>
+
+    <div class="hero-body relative z-10 h-full flex flex-col items-center justify-center text-chalk text-center px-6">
+      <p class="hero-eyebrow text-red-400 text-[10px] tracking-[0.6em] uppercase font-medium mb-5">
+        New Collection · 2026
+      </p>
+      <h1 class="hero-title font-bebas leading-none tracking-[0.08em]">EL FUEGO</h1>
+      <div class="hero-rule mx-auto my-5"></div>
+      <p class="font-cormorant italic text-lg md:text-2xl text-chalk/65 max-w-sm mx-auto mb-10">
+        Born in Fire. Dressed in Flame.
+      </p>
+      <button onclick="scrollToSection('productsSection')" class="btn-hero group">
+        <span>Explore Collection</span>
+        <svg class="w-4 h-4 ml-2 inline group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="scroll-cue absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2">
+      <div class="scroll-line"></div>
+      <span class="text-chalk/35 text-[9px] tracking-[0.4em] uppercase">Scroll</span>
+    </div>
+  </section>
+
+  <!-- ── PRODUCTS ──────────────────────── -->
+  <section id="productsSection" class="py-16 lg:py-24 px-4 xl:px-8 max-w-[1600px] mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-12">
+      <div>
+        <p class="text-[10px] tracking-[0.5em] uppercase text-red mb-2 font-medium">Curated Selection</p>
+        <h2 id="categoryTitle" class="font-cormorant text-4xl lg:text-5xl font-light">All Products</h2>
+      </div>
+      <div id="filterPills" class="flex flex-wrap gap-2"></div>
+    </div>
+
+    <!-- Hero Products Layout -->
+    <div id="heroProductsSection" class="mb-20">
+      <div class="flex items-center gap-4 mb-7">
+        <div class="w-4 h-px bg-red"></div>
+        <p class="text-[10px] tracking-[0.5em] uppercase text-muted">Hero Products</p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5">
+        <div class="lg:col-span-5 min-h-[400px]" id="featureSlot"></div>
+        <div class="lg:col-span-7">
+          <div class="grid grid-cols-2 gap-4" id="heroGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full Grid -->
+    <div id="allProductsSection">
+      <div class="flex items-center gap-4 mb-7">
+        <div class="w-4 h-px bg-red"></div>
+        <p class="text-[10px] tracking-[0.5em] uppercase text-muted" id="allLabel">Full Collection</p>
+      </div>
+      <div id="allGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-5"></div>
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-28">
+      <p class="font-bebas text-7xl lg:text-9xl text-gray-100 leading-none">NO RESULTS</p>
+      <p class="text-muted text-sm mt-4">Try a different search term or browse another category.</p>
+      <button onclick="filterCategory('all')" class="btn-outline mt-6 text-xs tracking-widest uppercase">View All Products</button>
+    </div>
+  </section>
+
+  <!-- ── PRODUCT DETAIL PAGE ───────────── -->
+  <section id="productDetailSection" class="hidden min-h-screen pl-3 xl:pl-5 pr-5 xl:pr-10 pb-24">
+
+    <!-- Breadcrumb -->
+    <div class="pdp-breadcrumb mb-8 pt-4">
+      <button onclick="closeProductDetail()">Shop</button>
+      <span>›</span>
+      <span id="pdpBreadcrumbCat" class="text-muted">Category</span>
+      <span>›</span>
+      <span id="pdpBreadcrumbName" class="text-ink">Product</span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 xl:gap-12" style="max-width:1380px;">
+
+      <!-- LEFT: Image area — thumbnail strip on the left, main image on the right -->
+      <div>
+        <div class="pdp-image-outer">
+
+          <!-- Thumbnail strip — OUTSIDE the image, flush left -->
+          <div class="pdp-thumbnails" id="pdpThumbnails"></div>
+
+          <!-- Main image — only the lens lives here -->
+          <div class="pdp-main-image-wrap" id="pdpMainImageWrap">
+            <div class="pdp-main-image" id="pdpMainImage"></div>
+            <div class="pdp-zoom-lens"   id="pdpZoomLens"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RIGHT: Product Info -->
+      <div class="flex flex-col gap-6">
+
+        <!-- Tag + Category -->
+        <div class="flex items-center gap-3">
+          <span id="pdpTag" class="product-tag" style="position:static;display:inline-block"></span>
+          <span id="pdpCat" class="text-[9px] tracking-[0.4em] uppercase text-muted"></span>
+        </div>
+
+        <!-- Name + Price -->
+        <div>
+          <h1 id="pdpName" class="font-cormorant text-4xl lg:text-5xl font-medium leading-none mb-3"></h1>
+          <p id="pdpPrice" class="text-2xl font-bold text-ink"></p>
+        </div>
+
+        <!-- Size selector — S M L XL only -->
+        <div id="pdpSizeSection">
+          <div class="flex items-center justify-between mb-3">
+            <p class="text-[10px] tracking-[0.3em] uppercase text-muted font-medium">Select Size</p>
+            <button class="text-[10px] text-muted underline underline-offset-2 hover:text-ink transition-colors"
+                    onclick="toggleAccordion('sizeGuide')">Size Guide</button>
+          </div>
+          <div id="pdpSizeGrid" class="size-grid"></div>
+          <p id="pdpSizeError" class="text-[11px] text-red mt-2 hidden">Please select a size</p>
+        </div>
+
+        <!-- Quantity -->
+        <div>
+          <p class="text-[10px] tracking-[0.3em] uppercase text-muted font-medium mb-3">Quantity</p>
+          <div class="pdp-qty-wrap">
+            <button class="pdp-qty-btn" onclick="pdpQtyChange(-1)">−</button>
+            <div class="pdp-qty-num" id="pdpQtyDisplay">1</div>
+            <button class="pdp-qty-btn" onclick="pdpQtyChange(1)">+</button>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex gap-3">
+          <button class="pdp-atc-btn" onclick="pdpAddToCart()">Add to Cart</button>
+          <button class="pdp-buy-btn" onclick="pdpBuyNow()">Buy Now</button>
+        </div>
+
+        <!-- Accordions -->
+        <div class="mt-2">
+
+          <button class="pdp-accordion-btn" onclick="toggleAccordion('desc')">
+            <span>Description</span>
+            <svg id="desc-icon" class="w-4 h-4 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div id="desc" class="pdp-accordion-content">
+            <p id="pdpDesc" class="text-sm text-muted leading-relaxed py-3"></p>
+          </div>
+
+          <button class="pdp-accordion-btn" onclick="toggleAccordion('sizeGuide')">
+            <span>Size Guide</span>
+            <svg id="sizeGuide-icon" class="w-4 h-4 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div id="sizeGuide" class="pdp-accordion-content">
+            <div class="py-3 text-sm text-muted space-y-2">
+              <p>S &nbsp;— Chest 36–38" / Waist 30–32"</p>
+              <p>M &nbsp;— Chest 38–40" / Waist 32–34"</p>
+              <p>L &nbsp;— Chest 40–42" / Waist 34–36"</p>
+              <p>XL — Chest 42–44" / Waist 36–38"</p>
+            </div>
+          </div>
+
+          <button class="pdp-accordion-btn" onclick="toggleAccordion('shipping')">
+            <span>Shipping &amp; Returns</span>
+            <svg id="shipping-icon" class="w-4 h-4 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div id="shipping" class="pdp-accordion-content">
+            <div class="py-3 text-sm text-muted space-y-2">
+              <p>Free shipping on orders above ৳3,000.</p>
+              <p>Estimated delivery: 3–7 business days across Bangladesh.</p>
+              <p>Returns accepted within 7 days of delivery. Item must be unused with tags attached.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CHECKOUT ──────────────────────── -->
+  <section id="checkoutSection" class="hidden py-16 lg:py-24 px-4 xl:px-8 max-w-[1400px] mx-auto">
+    <div class="mb-12">
+      <button onclick="closeCheckout()" class="flex items-center gap-2 text-muted hover:text-ink transition-colors mb-6">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/>
+        </svg>
+        <span class="text-xs tracking-widest uppercase">Back to Shop</span>
+      </button>
+      <h2 class="font-cormorant text-4xl font-light">Checkout</h2>
+      <div class="w-12 h-px bg-red mt-3"></div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-16">
+      <div class="lg:col-span-7 space-y-8 order-2 lg:order-1">
+
+        <!-- Block 1: Shipping -->
+        <div class="chk-block">
+          <div class="chk-block-head">
+            <span class="chk-num">1</span>
+            <span class="chk-title">Shipping Address</span>
+          </div>
+          <div class="chk-body grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="md:col-span-2">
+              <label class="form-label">Email Address *</label>
+              <input id="fEmail" type="email" class="form-input" placeholder="your@email.com" />
+              <p class="form-hint">You can create an account after checkout</p>
+            </div>
+            <div>
+              <label class="form-label">First Name *</label>
+              <input id="fFirst" type="text" class="form-input" placeholder="Rafiq" />
+            </div>
+            <div>
+              <label class="form-label">Last Name *</label>
+              <input id="fLast" type="text" class="form-input" placeholder="Islam" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="form-label">Mobile Number *</label>
+              <input id="fMobile" type="tel" class="form-input" placeholder="+880 1XXXXXXXXX" />
+            </div>
+            <div class="md:col-span-2">
+              <label class="form-label">Street Address *</label>
+              <input id="fAddr1" type="text" class="form-input mb-3" placeholder="House / Flat No., Road No." />
+              <input id="fAddr2" type="text" class="form-input" placeholder="Area, Landmark (optional)" />
+            </div>
+            <div>
+              <label class="form-label">Country *</label>
+              <select id="fCountry" class="form-select">
+                <option value="BD">Bangladesh 🇧🇩</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">District *</label>
+              <select id="fDistrict" class="form-select" onchange="populateCities(this.value)">
+                <option value="">Select District</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">City / Area *</label>
+              <select id="fCity" class="form-select">
+                <option value="">Select City</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">ZIP / Postal Code *</label>
+              <input id="fZip" type="text" class="form-input" placeholder="1200" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Block 2: Payment -->
+        <div class="chk-block">
+          <div class="chk-block-head">
+            <span class="chk-num">2</span>
+            <span class="chk-title">Payment Method</span>
+          </div>
+          <div class="chk-body">
+            <div class="grid grid-cols-2 gap-3 mb-6">
+              <button id="btnCOD" class="pay-tab pay-active" onclick="selectPayment('cod')">
+                <svg class="w-4 h-4 mx-auto mb-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75"/>
+                </svg>
+                <span class="text-[10px] tracking-widest uppercase block">Cash on Delivery</span>
+              </button>
+              <button id="btnQR" class="pay-tab" onclick="selectPayment('qr')">
+                <svg class="w-4 h-4 mx-auto mb-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z"/>
+                </svg>
+                <span class="text-[10px] tracking-widest uppercase block">QR Payment</span>
+              </button>
+            </div>
+
+            <div id="codPanel">
+              <div class="pay-info-box">
+                <p class="text-xs text-muted leading-relaxed">Pay cash when your order arrives. Our delivery partner collects at your door.</p>
+                <p class="text-xs text-red font-medium mt-2">🕐 Estimated Delivery: 3–7 Business Days</p>
+              </div>
+            </div>
+            <div id="qrPanel" class="hidden">
+              <div class="text-center py-3">
+                <p class="text-xs text-muted mb-5 tracking-wide">Scan via bKash, Nagad, or Rocket</p>
+                <div class="qr-placeholder mx-auto">
+                  <p class="text-[10px] text-muted uppercase tracking-widest">Place QR Image Here</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button id="placeOrderBtn" onclick="placeOrder()" class="btn-primary w-full py-4 text-xs tracking-[0.3em] uppercase">
+          Place Order →
+        </button>
+
+        <div id="orderSuccess" class="hidden order-success-box">
+          <div class="flex items-start gap-4">
+            <div class="w-8 h-8 flex-shrink-0 rounded-full bg-green-500 flex items-center justify-center text-white text-sm">✓</div>
+            <div>
+              <p class="text-sm font-semibold text-green-800">Order Placed Successfully!</p>
+              <p class="text-xs text-green-700 mt-1">A confirmation email is on its way. If you don't see it in your inbox within a few minutes, please check your <strong>Spam or Junk</strong> folder.</p>
+              <p class="text-xs text-green-700 mt-1">We'll also reach out via WhatsApp or Messenger to confirm your order.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Order Summary -->
+      <div class="lg:col-span-5 order-1 lg:order-2">
+        <div class="order-sticky">
+          <div class="chk-block-head mb-6">
+            <span class="chk-num">3</span>
+            <span class="chk-title">Order Review</span>
+          </div>
+          <div id="orderItems" class="space-y-4 mb-5"></div>
+          <div class="space-y-3 pt-5 border-t border-gray-200">
+            <div class="flex justify-between">
+              <span class="text-[10px] tracking-widest uppercase text-muted">Subtotal</span>
+              <span class="text-sm font-medium" id="sumSubtotal">৳0</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[10px] tracking-widest uppercase text-muted">Shipping</span>
+              <span class="text-sm font-medium text-red" id="sumShipping">৳0</span>
+            </div>
+            <div class="flex justify-between pt-3 border-t border-gray-100">
+              <span class="text-[10px] tracking-widest uppercase font-bold">Total</span>
+              <span class="text-2xl font-bold text-red" id="sumTotal">৳0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══════════════════════════════════════
+     CART DRAWER
+══════════════════════════════════════ -->
+<div id="cartBackdrop" class="cart-backdrop fixed inset-0 z-[200]" onclick="toggleCart()"></div>
+
+<aside id="cartDrawer" class="cart-drawer fixed top-0 right-0 h-full z-[201] flex flex-col">
+  <div class="flex items-center justify-between px-5 py-4 border-b border-gray-100">
+    <div>
+      <h3 class="font-cormorant text-xl font-light">Shopping Cart</h3>
+      <p id="cartCount" class="text-[10px] text-muted tracking-widest uppercase mt-0.5">0 items</p>
+    </div>
+    <button onclick="toggleCart()" class="w-8 h-8 flex items-center justify-center text-muted hover:text-ink transition-colors">
+      <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <div id="cartItems" class="flex-1 overflow-y-auto px-5 py-4 space-y-4"></div>
+
+  <div id="cartEmpty" class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+    <div class="w-14 h-14 rounded-full bg-surface flex items-center justify-center mb-3">
+      <svg class="w-6 h-6 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272"/>
+      </svg>
+    </div>
+    <p class="font-cormorant text-lg text-muted">Your cart is empty</p>
+    <p class="text-xs text-muted mt-1">Add items to get started</p>
+  </div>
+
+  <div id="cartFooter" class="hidden border-t border-gray-100 px-5 py-4">
+    <div class="mb-4">
+      <p id="shippingMsg" class="text-[10px] text-center text-muted mb-2"></p>
+      <div class="h-1 bg-gray-100 rounded-full overflow-hidden">
+        <div id="shippingBar" class="h-full bg-red transition-all duration-500 rounded-full" style="width:0%"></div>
+      </div>
+    </div>
+    <div class="flex justify-between items-baseline mb-4">
+      <span class="text-[10px] tracking-widest uppercase text-muted">Subtotal</span>
+      <span class="font-bold text-xl" id="cartSubtotal">৳0</span>
+    </div>
+    <button onclick="openCheckout()" class="btn-primary w-full py-3.5 text-xs tracking-widest uppercase">
+      Checkout →
+    </button>
+  </div>
+</aside>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer id="aboutSection" class="bg-ink text-chalk">
+
+  <!-- Brand scroll band — Milan removed -->
+  <div class="brand-band border-b border-chalk/10 overflow-hidden py-3">
+    <div class="brand-scroll">
+      <span class="brand-scroll-txt font-bebas text-3xl tracking-[0.3em] text-chalk/15">
+        EL FUEGO &nbsp;·&nbsp; STREETWEAR &nbsp;·&nbsp; EST 2026 &nbsp;·&nbsp; BANGLADESH &nbsp;·&nbsp;
+        EL FUEGO &nbsp;·&nbsp; STREETWEAR &nbsp;·&nbsp; EST 2026 &nbsp;·&nbsp; BANGLADESH &nbsp;·&nbsp;
+        EL FUEGO &nbsp;·&nbsp; STREETWEAR &nbsp;·&nbsp; EST 2026 &nbsp;·&nbsp; BANGLADESH &nbsp;·&nbsp;
+        EL FUEGO &nbsp;·&nbsp; STREETWEAR &nbsp;·&nbsp; EST 2026 &nbsp;·&nbsp; BANGLADESH &nbsp;·&nbsp;
+      </span>
+    </div>
+  </div>
+
+  <div class="max-w-[1600px] mx-auto px-4 xl:px-8 py-16 lg:py-20">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 mb-14">
+
+      <!-- Brand -->
+      <div class="lg:col-span-2">
+        <p class="font-bebas text-5xl tracking-[0.12em] mb-1">EL FUEGO</p>
+        <p class="text-[10px] tracking-[0.4em] uppercase text-red-400 mb-4">Clothing · Est. 2026</p>
+        <div class="w-10 h-px bg-red mb-5"></div>
+        <p class="text-chalk/45 text-sm leading-relaxed font-light max-w-xs">
+          Born in fire, shaped by the streets. EL FUEGO is a luxury streetwear label where raw energy meets refined craft. Delivering all over Bangladesh.
+        </p>
+        <div class="flex gap-4 mt-6">
+          <a href="https://www.instagram.com/elfuegobd/" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="Instagram">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+            </svg>
+          </a>
+          <a href="#" class="footer-social" aria-label="Facebook">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Explore — updated categories, no bags -->
+      <div>
+        <p class="text-[10px] tracking-[0.5em] uppercase text-red-400 mb-5">Explore</p>
+        <ul class="space-y-3">
+          <li><button onclick="filterCategory('all')"                class="footer-link">All Products</button></li>
+          <li><button onclick="filterCategory('streetwear-denim')"   class="footer-link">Streetwear &amp; Denim</button></li>
+          <li><button onclick="filterCategory('oversize-shoulders')" class="footer-link">Oversize &amp; Drop Shoulders</button></li>
+          <li><button onclick="filterCategory('glasses')"            class="footer-link">Glasses</button></li>
+          <li><button onclick="filterCategory('jersey')"             class="footer-link">Jerseys</button></li>
+        </ul>
+      </div>
+
+      <!-- Connect -->
+      <div>
+        <p class="text-[10px] tracking-[0.5em] uppercase text-red-400 mb-5">Connect</p>
+        <ul class="space-y-3 text-sm text-chalk/45">
+          <li>Instagram: <span class="text-chalk/75">@elfuego</span></li>
+          <li>Messenger: <span class="text-chalk/75">m.me/elfuego</span></li>
+          <li>Email: <span class="text-chalk/75">hello@elfuego.com</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-chalk/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-3 text-chalk/25 text-xs">
+      <p>© 2026 EL FUEGO. All rights reserved. Est. 2026.</p>
+      <p>All prices in BDT · Free shipping above ৳3,000 · Delivering all over Bangladesh</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast fixed bottom-6 left-1/2 -translate-x-1/2 z-[9999] pointer-events-none">
+  <div id="toastInner" class="toast-inner flex items-center gap-3">
+    <span id="toastIcon" class="text-red text-base">✓</span>
+    <span id="toastMsg" class="text-xs tracking-wide">Added to cart</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     STEP 1 — EMAIL NOTICE POPUP (small, shows right after order)
+══════════════════════════════════════ -->
+<div id="emailNoticeModal" class="notice-overlay hidden">
+  <div class="notice-backdrop"></div>
+  <div class="notice-card">
+    <div class="notice-icon-ring">
+      <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+      </svg>
+    </div>
+    <h2 class="notice-title">Check Your Email</h2>
+    <p class="notice-body">
+      A confirmation email is heading your way right now.
+    </p>
+    <p class="notice-spam">
+      Can't find it? Check your <strong>Spam</strong> or <strong>Junk</strong> folder — it may have landed there.
+    </p>
+    <button onclick="proceedToInvoice()" class="notice-next-btn">
+      NEXT — Take a Screenshot of Your Order
+      <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     STEP 2 — ORDER INVOICE (compact, two-column, zero scroll)
+══════════════════════════════════════ -->
+<div id="invoiceModal" class="invoice-overlay hidden">
+  <div class="invoice-backdrop"></div>
+  <div class="invoice-box">
+
+    <!-- Invoice card -->
+    <div class="invoice-card" id="invoiceCard">
+
+      <!-- Compact header row -->
+      <div class="invoice-head">
+        <div class="inv-check-ring">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+          </svg>
+        </div>
+        <div class="inv-head-text">
+          <h1 class="invoice-brand">EL FUEGO</h1>
+          <p class="invoice-confirmed">Order Confirmed</p>
+        </div>
+      </div>
+
+      <!-- Meta strip: Order ID · Date · Payment -->
+      <div class="invoice-meta-strip">
+        <div class="invoice-meta-cell">
+          <span class="inv-label">Order ID</span>
+          <span class="inv-value" id="inv-order-id">—</span>
+        </div>
+        <div class="invoice-meta-cell inv-border">
+          <span class="inv-label">Date</span>
+          <span class="inv-value" id="inv-date">—</span>
+        </div>
+        <div class="invoice-meta-cell inv-border">
+          <span class="inv-label">Payment</span>
+          <span class="inv-value" id="inv-payment">—</span>
+        </div>
+      </div>
+
+      <!-- Two-column body: customer left, items+totals right -->
+      <div class="invoice-body">
+
+        <!-- LEFT — Bill To -->
+        <div class="inv-col-left">
+          <p class="inv-section-label">Bill To</p>
+          <p class="inv-customer-name" id="inv-name">—</p>
+          <p class="inv-customer-detail" id="inv-email">—</p>
+          <p class="inv-customer-detail" id="inv-mobile">—</p>
+          <p class="inv-customer-detail" id="inv-address">—</p>
+        </div>
+
+        <!-- RIGHT — Items + Totals -->
+        <div class="inv-col-right">
+          <p class="inv-section-label">Items Ordered</p>
+          <div id="inv-items" class="inv-items-list"></div>
+          <div class="invoice-totals">
+            <div class="inv-total-row">
+              <span class="inv-total-label">Subtotal</span>
+              <span class="inv-total-value" id="inv-subtotal">—</span>
+            </div>
+            <div class="inv-total-row">
+              <span class="inv-total-label">Shipping</span>
+              <span class="inv-total-value" id="inv-shipping">—</span>
+            </div>
+            <div class="inv-grand-row">
+              <span class="inv-grand-label">Total</span>
+              <span class="inv-grand-value" id="inv-grand">—</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!-- End two-column body -->
+
+      <!-- Compact footer strip inside card -->
+      <div class="invoice-card-footer">
+        <span>📸 Screenshot &amp; save this receipt</span>
+        <span class="inv-sep">·</span>
+        <span>@elfuegobd</span>
+        <span class="inv-sep">·</span>
+        <span>Delivery 3–7 days · All over Bangladesh</span>
+      </div>
+
+    </div>
+    <!-- End invoice card -->
+
+    <!-- Done button — always visible below card, never scrolled past -->
+    <button onclick="closeInvoice()" class="invoice-done-btn">
+      Done — Return to Shop
+      <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+      </svg>
+    </button>
+
+  </div>
+</div>
+
+<!-- Zoom result: position:fixed, JS places it to the right of the product image -->
+<div class="pdp-zoom-result" id="pdpZoomResult"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
